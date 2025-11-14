@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basaveshwara Khanavali - Interactive Menu</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /*
+        * ----------------------------------------
+        * CSS STYLES (UPDATED FONTS)
+        * ----------------------------------------
+        */
+
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Fonts & Body Styling */
+        body {
+            font-family: 'Noto Serif', serif; /* Cleaner, readable serif for body */
+            background-color: #f7f7f0; /* Off-white, warm background */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header/Hero Section */
+        .hero-section {
+            background-color: #8B4513; /* Earthy brown for a rustic feel */
+            color: #fff;
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid #D2B48C;
+        }
+
+        .hero-section h1 {
+            font-family: 'Cinzel', serif; /* Bold, wide, classic font matching the original header */
+            font-size: 2.7em;
+            letter-spacing: 3px; /* Increased letter spacing for the title */
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .hero-section p {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 1.1em;
+            color: #ffcc99;
+        }
+
+        /* Main Menu Container */
+        .menu-container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Category Styling */
+        .menu-category {
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden; 
+        }
+
+        /* Category Header (Clickable Part) */
+        .category-header {
+            background-color: #D2B48C; /* Tan/Warm color for header */
+            color: #4B0082; /* Deep purple/maroon for text */
+            padding: 15px 20px;
+            cursor: pointer;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+            user-select: none;
+        }
+
+        .category-header:hover {
+            background-color: #c0a17e;
+        }
+
+        /* Header Arrow/Icon */
+        .category-header span {
+            font-size: 0.8em;
+            transition: transform 0.3s ease;
+        }
+
+        /* Active (Open) Header */
+        .menu-category.active .category-header {
+            background-color: #8B4513; /* Darker color when active */
+            color: #fff;
+        }
+
+        /* Rotate arrow when active */
+        .menu-category.active .category-header span {
+            transform: rotate(180deg);
+        }
+
+
+        /* Category Content (Hidden/Shown Part) */
+        .category-content {
+            max-height: 0; /* Hidden by default */
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out; /* Transition effect */
+            background-color: #fffdf5; 
+        }
+
+        /* Styles when the category is active (open) */
+        .menu-category.active .category-content {
+            /* max-height is set by JS */
+            padding: 15px 20px;
+        }
+
+        /* Menu Items List */
+        .category-content ul {
+            list-style: none;
+        }
+
+        .category-content li {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #eee;
+            font-size: 1.1em;
+            font-weight: 400; /* Use normal weight for items */
+        }
+
+        .category-content li:last-child {
+            border-bottom: none;
+        }
+
+        .category-content li span:last-child {
+            /* Price */
+            font-weight: bold;
+            color: #008000; 
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .hero-section h1 {
+                font-size: 2em;
+            }
+            .menu-container {
+                margin: 20px auto;
+            }
+            .category-header {
+                font-size: 1.2em;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero-section">
+        <h1>BASAVESHWARA KHANAVALI</h1>
+        <p>AUTHENTIC HOME-STYLE FLAVOURS</p>
+    </header>
+
+    <main class="menu-container">
+        
+        <div class="menu-category" data-category="meals">
+            <h2 class="category-header">MEALS <span>&#9660;</span></h2>
+            <div class="category-content">
+                <ul>
+                    <li><span>ಹೋಳಿಗೆ ಊಟ (Holige Meals)</span><span>₹90</span></li>
+                    <li><span>ಆಲೂ ಪರೋಟಾ ಊಟ (Aloo Paratha Meals)</span><span>₹90</span></li>
+                    <li><span>ಮೆಂತೆ ಚಪಾತಿ ಊಟ (Methi Chapati Meals)</span><span>₹80</span></li>
+                    <li><span>ಜೋಳದ ರೊಟ್ಟಿ ಊಟ (Jolada Rotti Meals)</span><span>₹70</span></li>
+                    <li><span>ಸಜ್ಜೆ ರೊಟ್ಟಿ ಊಟ (Sajje Rotti Meals)</span><span>₹70</span></li>
+                    <li><span>ಚಪಾತಿ ಊಟ (Chapati Meals)</span><span>₹70</span></li>
+                    <li><span>ರೊಟ್ಟಿ ಮುತಾಲಿ (Rotti Mutagi)</span><span>₹50</span></li>
+                    <li><span>2 ರೊಟ್ಟಿ (2 Rotti)</span><span>₹40</span></li>
+                    <li><span>2 ಚಪಾತಿ (2 Chapati)</span><span>₹40</span></li>
+                    <li><span>2 ಸಜ್ಜೆ ರೊಟ್ಟಿ (2 Sajje Rotti)</span><span>₹40</span></li>
+                    <li><span>ರೊಟ್ಟಿ ಮುರಿ (Rotti Muri)</span><span>₹30</span></li>
+                    <li><span>ಮೆಂತೆ ರೊಟ್ಟಿ (Extra Methi Chapati)</span><span>₹20</span></li>
+                    <li><span>ಚಪಾತಿ (Extra Chapati)</span><span>₹15</span></li>
+                    <li><span>ರೊಟ್ಟಿ (Extra Rotti)</span><span>₹15</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-category" data-category="rice">
+            <h2 class="category-header">RICE ITEMS <span>&#9660;</span></h2>
+            <div class="category-content">
+                <ul>
+                    <li><span>ಪುಳಿಯೋಗರೆ (Puliyogare)</span><span>₹40</span></li>
+                    <li><span>ಚಿತ್ರಾನ್ನ (Chitranna)</span><span>₹40</span></li>
+                    <li><span>ಮೊಸರನ್ನ (Curd Rice)</span><span>₹40</span></li>
+                    <li><span>ಜೀರಾ ರೈಸ್ (Jeera Rice)</span><span>₹40</span></li>
+                    <li><span>ಮಸಾಲಾ ರೈಸ್ (Masala Rice)</span><span>₹40</span></li>
+                    <li><span>ಅನ್ನ ಸಾಂಬಾರ್ (Rice Sambar)</span><span>₹35</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-category" data-category="breakfast">
+            <h2 class="category-header">BREAKFAST <span>&#9660;</span></h2>
+            <div class="category-content">
+                <ul>
+                    <li><span>ಅವಲಕ್ಕಿ ಸಜ್ಜಕ್ಕಿ (Avalakki Susla)</span><span>₹40</span></li>
+                    <li><span>ಪೂರಿ (Poori)</span><span>₹40</span></li>
+                    <li><span>ಪಡ್ಡು (Paddu)</span><span>₹40</span></li>
+                    <li><span>ದೋಸೆ (Dosa)</span><span>₹40</span></li>
+                    <li><span>ಇಡ್ಲಿ (Idly)</span><span>₹40</span></li>
+                    <li><span>ಆಲೂಬಾತ್ (Alubath)</span><span>₹40</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-category" data-category="snacks">
+            <h2 class="category-header">SNACKS <span>&#9660;</span></h2>
+            <div class="category-content">
+                <ul>
+                    <li><span>ಪೆರಿ ಪೆರಿ ಫ್ರೈಸ್ (Peri Peri Fries)</span><span>₹70</span></li>
+                    <li><span>ಪಾವ್ ಭಾಜಿ (Pav Bhaji)</span><span>₹60</span></li>
+                    <li><span>ಫ್ರೆಂಚ್ ಫ್ರೈಸ್ (French Fries)</span><span>₹60</span></li>
+                    <li><span>ಗಿರಮಿಟ್ (Girmit)</span><span>₹40</span></li>
+                    <li><span>ಮಿರ್ಚಿ ಬಜ್ಜಿ (Mirchi Bajji)</span><span>₹20</span></li>
+                    <li><span>ಕಾದ ಬಜ್ಜಿ (Kaanda Bajji)</span><span>₹20</span></li>
+                    <li><span>ಬಾಳೆಕಾಯಿ ಬಜ್ಜಿ (Banana Bajji)</span><span>₹20</span></li>
+                    <li><span>ವಡಾ ಪಾವ್ (Vada Pav)</span><span>₹20</span></li>
+                    <li><span>ಆಲೂ ಬಜ್ಜಿ (Aloo Bajji)</span><span>₹20</span></li>
+                    <li><span>ಬದನೇಕಾಯಿ ಬಜ್ಜಿ (Badanekai Bajji)</span><span>₹20</span></li>
+                    <li><span>ಗುಲಾಬ್ ಜಾಮೂನ್ (Gulab Jamoon)</span><span>₹15</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="menu-category" data-category="drinks">
+            <h2 class="category-header">DRINKS <span>&#9660;</span></h2>
+            <div class="category-content">
+                <ul>
+                    <li><span>ಲಸ್ಸಿ (Lassi)</span><span>₹25</span></li>
+                    <li><span>ಮಜ್ಜಿಗೆ (Butter Milk)</span><span>₹15</span></li>
+                    <li><span>ಕಾಫಿ (Coffee)</span><span>₹15</span></li>
+                    <li><span>ಟೀ (Tea)</span><span>₹12</span></li>
+                </ul>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        /*
+        * ----------------------------------------
+        * JAVASCRIPT LOGIC (ACCORDION)
+        * ----------------------------------------
+        */
+        document.addEventListener('DOMContentLoaded', () => {
+            const categoryHeaders = document.querySelectorAll('.category-header');
+
+            categoryHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const category = header.closest('.menu-category');
+                    const content = category.querySelector('.category-content');
+                    const isCurrentlyActive = category.classList.contains('active');
+
+                    // 1. Close all other open categories
+                    document.querySelectorAll('.menu-category.active').forEach(openCategory => {
+                        if (openCategory !== category) {
+                            openCategory.classList.remove('active');
+                            openCategory.querySelector('.category-content').style.maxHeight = '0';
+                        }
+                    });
+
+                    // 2. Toggle the clicked category
+                    if (isCurrentlyActive) {
+                        // If open, close it
+                        category.classList.remove('active');
+                        content.style.maxHeight = '0';
+                    } else {
+                        // If closed, open it
+                        category.classList.add('active');
+                        // Set maxHeight dynamically for CSS transition (accordion effect)
+                        content.style.maxHeight = content.scrollHeight + 5 + 'px';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
